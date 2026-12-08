@@ -1,0 +1,3 @@
+export default function AccountRejectedPage(){
+ return <main className="grid min-h-screen place-items-center bg-[#f7f9fc] p-5"><section className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm"><div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-red-100 text-2xl font-bold text-red-800">!</div><h1 className="mt-5 text-2xl font-bold text-slate-900">Registration not approved</h1><p className="mt-3 leading-7 text-slate-700">Your employee registration was not approved. Contact your company administrator if you need more information.</p><a href="/login" className="mt-6 inline-block rounded-lg border border-slate-300 px-5 py-3 font-semibold text-slate-800">Return to sign in</a></section></main>
+}

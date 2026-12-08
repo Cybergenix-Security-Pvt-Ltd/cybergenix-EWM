@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+:root { --background:#f7f9fc; --foreground:#17233c; }
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Segoe UI", Arial, sans-serif;
+  --font-mono: Consolas, monospace;
+}
+
+* { box-sizing:border-box; }
+html { color-scheme:light; }
+body { margin:0; background:var(--background); color:var(--foreground); font-family:"Segoe UI",Arial,sans-serif; font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased; }
+button,input,textarea,select { font:inherit; }
+select { color-scheme:light; color:#17233c; background-color:#fff; }
+select option { color:#17233c; background-color:#fff; }
+select option:checked { color:#fff; background-color:#316fea; }
+main .text-slate-400 { color:#64748b; }
