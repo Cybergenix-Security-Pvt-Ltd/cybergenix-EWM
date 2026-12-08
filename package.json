@@ -1,0 +1,20 @@
+{
+  "name": "cybergenix-ewm",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "test": "npm --prefix backend run test",
+    "seed": "npm --prefix backend run seed"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^7.0.10",
+    "lucide-react": "^1.86.0",
+    "react-hook-form": "^7.92.0",
+    "recharts": "^3.11.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.5"
+  }
+}
