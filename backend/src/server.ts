@@ -40,6 +40,7 @@ app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:3000", creden
 app.use(express.json({ limit: "4mb" }));
 app.use(cookieParser());
 app.use(rateLimit({ windowMs: 15 * 60 * 1000, limit: 300 }));
+const cookieSameSite = process.env.COOKIE_SAME_SITE === "none" ? "none" : "lax";
 app.use((req, res, next) => {
   if (["POST", "PUT", "PATCH", "DELETE"].includes(req.method) && req.headers.origin) {
     const allowedOrigin = new URL(process.env.CLIENT_URL || "http://localhost:3000").origin;
@@ -156,7 +157,7 @@ app.post("/api/auth/login", loginLimiter, async (req, res) => {
     return res.status(403).json({ error: messages[blockReason], code: blockReason });
   }
   const token = signToken({ id: user.id, role: user.role, authVersion: user.authVersion || 0 });
-  res.cookie("token", token, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", maxAge: 8 * 60 * 60 * 1000 });
+  res.cookie("token", token, { httpOnly: true, sameSite: cookieSameSite, secure: process.env.NODE_ENV === "production", maxAge: 8 * 60 * 60 * 1000 });
   res.json({ user: { id: user.id, name: user.name, email: user.email, role: user.role, employeeId: user.employeeId, mustChangePassword: user.mustChangePassword } });
 });
 
@@ -178,7 +179,7 @@ app.post("/api/auth/change-password", passwordResetLimiter, authenticate, async 
   user.authVersion = (user.authVersion || 0) + 1;
   await user.save();
   const token = signToken({ id: user.id, role: user.role, authVersion: user.authVersion });
-  res.cookie("token", token, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", maxAge: 8 * 60 * 60 * 1000 });
+  res.cookie("token", token, { httpOnly: true, sameSite: cookieSameSite, secure: process.env.NODE_ENV === "production", maxAge: 8 * 60 * 60 * 1000 });
   await AuditLog.create({ actor: user.id, action: "CHANGE_PASSWORD", entity: "User", entityId: user._id, ip: req.ip });
   res.json({ ok: true, user: { id: user.id, role: user.role } });
 });

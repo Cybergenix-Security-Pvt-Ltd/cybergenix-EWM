@@ -2,7 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   async rewrites() {
-    return [{ source: "/api/:path*", destination: "http://localhost:4000/api/:path*" }];
+    const backendUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+    return [{ source: "/api/:path*", destination: `${backendUrl.replace(/\/+$/, "")}/api/:path*` }];
   },
   cacheComponents: true,
   partialPrefetching: true,

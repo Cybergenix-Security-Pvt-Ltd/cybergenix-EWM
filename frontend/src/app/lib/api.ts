@@ -1,5 +1,7 @@
+export const apiBaseUrl = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/+$/, "");
+
 export async function api(path: string, options: RequestInit = {}) {
-  const response = await fetch(`/api${path}`, {
+  const response = await fetch(`${apiBaseUrl}/api${path}`, {
     ...options,
     headers: { "Content-Type": "application/json", ...options.headers },
     credentials: "include",

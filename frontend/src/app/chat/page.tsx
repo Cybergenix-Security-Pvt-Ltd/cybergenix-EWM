@@ -4,7 +4,7 @@ import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { io } from "socket.io-client";
 import { MessageCircle, Plus, Search, Send, UserRound, X } from "lucide-react";
 import AppShell from "../components/AppShell";
-import { api } from "../lib/api";
+import { api, apiBaseUrl } from "../lib/api";
 
 type Person = { _id: string; name: string; employeeId?: string; role?: string };
 type Conversation = {
@@ -107,7 +107,7 @@ export default function Chat() {
 
   useEffect(() => {
     if (!activeId) return;
-    const socket = io("http://localhost:4000", { withCredentials: true });
+    const socket = io(apiBaseUrl || "http://localhost:4000", { withCredentials: true });
     socket.on("connect", () => {
       setConnectionState("connected");
       socket.emit("conversation:join", activeId);

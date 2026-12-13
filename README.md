@@ -26,6 +26,16 @@ Internal employee and workplace management MVP.
    ```
 6. Open `http://localhost:3000/login`.
 
+## Deploy
+The frontend is a Next.js app and can be deployed to Netlify. The Express API, MongoDB, and Socket.IO server must be hosted separately (for example, on Render or Railway); deploying only the frontend will not make login or other API features work.
+
+1. Push this repository to GitHub and import it in Netlify. The root `netlify.toml` selects `frontend` and runs `npm run build`.
+2. Deploy the backend as a Node service with `backend` as its root directory, `npm run build` as its build command, and `npm start` as its start command. Configure its production environment variables from `backend/.env.example`, including `MONGODB_URI`, a strong `JWT_SECRET`, `SUPER_ADMIN_EMAIL`, `SUPER_ADMIN_PASSWORD`, and `CLIENT_URL` set to the exact Netlify site origin (for example, `https://your-site.netlify.app`). Set `COOKIE_SAME_SITE=none` if the frontend and API are on different sites (such as `netlify.app` and `onrender.com`). Keep all secrets in the hosting provider's environment settings, never in Git.
+3. In Netlify, set `NEXT_PUBLIC_API_URL` to the backend's public HTTPS origin (without a trailing slash), then redeploy. The same API URL is used for REST requests and live chat.
+4. Run the backend seed command once (`npm run seed` from `backend`) after configuring its production database.
+
+For production, use HTTPS for both services and restrict the MongoDB network access to the backend host where possible. If you add a custom frontend domain, update the backend's `CLIENT_URL` to that exact origin and redeploy it.
+
 ## Core API
 - Authentication: `/api/auth/*`
 - Dashboard: `/api/dashboard`, `/api/admin/dashboard`

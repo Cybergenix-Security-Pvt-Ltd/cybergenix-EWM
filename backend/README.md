@@ -8,6 +8,7 @@ Express, TypeScript, Mongoose and Socket.IO API.
 3. Set `SUPER_ADMIN_EMAIL` and a strong `SUPER_ADMIN_PASSWORD`.
 4. No email service is required.
 5. Set `CLIENT_URL` to the frontend origin (HTTPS in production).
+   When the frontend and API are on different sites (for example, `netlify.app` and `onrender.com`), set `COOKIE_SAME_SITE=none` so secure login cookies can be sent with credentialed API and Socket.IO requests. Keep `NODE_ENV=production` so cookies are marked Secure.
 6. Run `npm install`.
 7. Run `npm run seed`.
 8. Run `npm run dev`.
