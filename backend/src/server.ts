@@ -138,6 +138,10 @@ app.post("/api/auth/register", registrationLimiter, async (req, res) => {
 });
 
 app.get("/api/health", (_req, res) => res.json({ ok: true }));
+app.get("/healthz", (_req, res) => res.json({
+  success: true,
+  message: "Cybergenix EWM API is running"
+}));
 
 app.post("/api/auth/login", loginLimiter, async (req, res) => {
   const parsed = z.object({ email: z.string().trim().email().transform(value => value.toLowerCase()), password: z.string().min(1) }).safeParse(req.body);
